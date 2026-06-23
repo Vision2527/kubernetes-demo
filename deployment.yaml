@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dockerdemo-app
+  namespace: demo-ns
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: dockerDemo
+
+  template:
+    metadata:
+      labels:
+        app: dockerDemo
+
+    spec:
+      containers:
+        - name: dockerdemo-app
+          image: dockerdemo-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
